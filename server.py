@@ -290,10 +290,10 @@ def lan_addresses():
 
 
 def start_server():
-    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)       # IPv4 + TCP
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)       # IPv4 + TCP -> make socket
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)     # allow quick restarts
-    server.bind((HOST, PORT))                                        # reserve address + port
-    server.listen(MAX_PLAYERS)                                       # ready for connections
+    server.bind((HOST, PORT))                                        # reserve address + port -> binding
+    server.listen(MAX_PLAYERS)                                       # ready for connections -> start listening
     print("--------------------------------")
     print(" QUIZRUSH SERVER")
     print("--------------------------------")

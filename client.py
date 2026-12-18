@@ -234,8 +234,10 @@ class QuizRushApp:
         if not name:
             return self.show_notice("Enter your name first.")
         try:
+            #make tcp socket
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             self.sock.settimeout(4)
+            # perform handshake with server
             self.sock.connect((host, PORT))
             self.sock.settimeout(None)
         except OSError as error:
@@ -249,14 +251,17 @@ class QuizRushApp:
                 why = error.strerror or "network error"
             return self.show_notice(f"Cannot reach {host}:{PORT} - {why}.", 8000)
         self.connected, self.fatal, self.my_id = True, False, None
+        #start listener
         threading.Thread(
             target=self.receive_from_server, args=(self.sock,), daemon=True
         ).start()
+        # first message is JOIN with player name, server will reply with WELCOME and game state
         self.send({"type": "JOIN", "name": name})
         self.render()
 
     def send(self, message):
         try:
+            # send message to server as json with newline delimiter
             self.sock.sendall((json.dumps(message) + "\n").encode("utf-8"))
         except (OSError, AttributeError):
             self.show_notice("Not connected to the server.")
